@@ -1,0 +1,53 @@
+<div class="issue-list-container">
+  <div class="header">
+    <h1>Issues Tracker</h1>
+    <a routerLink="/issues/new" class="btn btn-primary">Create New Issue</a>
+  </div>
+
+  <div class="controls">
+    <div class="search-box">
+
+      <input 
+        type="text" 
+        placeholder="Search issues by title, description, or status..."
+        class="search-input"
+      />
+    </div>
+    
+    <div class="sort-box">
+      <label for="sort">Sort by:</label>
+      <select id="sort" class="sort-select">
+        <option value="priority">Priority</option>
+        <option value="date">Date Created</option>
+        <option value="title">Title</option>
+        <option value="status">Status</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="results-count">
+    Showing {{ filteredIssues.length }} of {{ issues.length }} issues
+  </div>
+
+  <div class="issues-table">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      
+      </tbody>
+    </table>
+
+    <div *ngIf="filteredIssues.length === 0" class="no-results">
+      <p>No issues found matching your search criteria.</p>
+    </div>
+  </div>
+</div>

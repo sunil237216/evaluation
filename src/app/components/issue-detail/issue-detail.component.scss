@@ -1,0 +1,271 @@
+.issue-detail-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.navigation {
+  margin-bottom: 1.5rem;
+}
+
+.back-link {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.loading, .error-message {
+  text-align: center;
+  padding: 3rem;
+  
+  p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 1rem;
+  }
+}
+
+.error-message {
+  p {
+    color: #dc3545;
+  }
+}
+
+.issue-detail {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.issue-header {
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.title-section {
+  margin-bottom: 1rem;
+  
+  h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+  }
+  
+  .issue-id {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+}
+
+.badges {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.priority-critical {
+  background-color: rgba(220, 53, 69, 0.9);
+  color: white;
+}
+
+.priority-high {
+  background-color: rgba(253, 126, 20, 0.9);
+  color: white;
+}
+
+.priority-medium {
+  background-color: rgba(255, 193, 7, 0.9);
+  color: #333;
+}
+
+.priority-low {
+  background-color: rgba(108, 117, 125, 0.9);
+  color: white;
+}
+
+.status-open {
+  background-color: rgba(0, 123, 255, 0.9);
+  color: white;
+}
+
+.status-in-progress {
+  background-color: rgba(23, 162, 184, 0.9);
+  color: white;
+}
+
+.status-resolved {
+  background-color: rgba(40, 167, 69, 0.9);
+  color: white;
+}
+
+.status-closed {
+  background-color: rgba(108, 117, 125, 0.9);
+  color: white;
+}
+
+.issue-body {
+  padding: 2rem;
+}
+
+.section {
+  margin-bottom: 2rem;
+  
+  h2 {
+    font-size: 1.25rem;
+    color: #333;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #f0f0f0;
+  }
+}
+
+.description {
+  color: #555;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.metadata-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  
+  .label {
+    font-weight: 600;
+    color: #666;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+  }
+  
+  .value {
+    color: #333;
+    font-size: 1rem;
+  }
+}
+
+.actions-section {
+  border-top: 2px solid #f0f0f0;
+  padding-top: 2rem;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  
+  label {
+    font-weight: 500;
+    color: #555;
+    margin-right: 0.5rem;
+  }
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+
+  &.btn-primary {
+    background-color: #007bff;
+    color: white;
+
+    &:hover {
+      background-color: #0056b3;
+    }
+  }
+
+  &.btn-status {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: white;
+    
+    &.btn-open {
+      background-color: #007bff;
+      &:hover { background-color: #0056b3; }
+    }
+    
+    &.btn-in-progress {
+      background-color: #17a2b8;
+      &:hover { background-color: #138496; }
+    }
+    
+    &.btn-resolved {
+      background-color: #28a745;
+      &:hover { background-color: #218838; }
+    }
+    
+    &.btn-closed {
+      background-color: #6c757d;
+      &:hover { background-color: #545b62; }
+    }
+  }
+
+  &.btn-danger {
+    background-color: #dc3545;
+    color: white;
+
+    &:hover {
+      background-color: #c82333;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .issue-header {
+    padding: 1.5rem;
+    
+    .title-section h1 {
+      font-size: 1.5rem;
+    }
+  }
+
+  .issue-body {
+    padding: 1.5rem;
+  }
+
+  .metadata-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .status-actions {
+    flex-direction: column;
+    align-items: stretch;
+    
+    .btn {
+      width: 100%;
+    }
+  }
+}

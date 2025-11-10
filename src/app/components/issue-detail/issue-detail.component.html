@@ -1,0 +1,102 @@
+<div class="issue-detail-container">
+  <div class="navigation">
+    <a routerLink="/issues" class="back-link">← Back to Issues</a>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Loading issue...</p>
+  </div>
+
+  <div *ngIf="error && !loading" class="error-message">
+    <p>{{ error }}</p>
+    <a routerLink="/issues" class="btn btn-primary">Return to Issues</a>
+  </div>
+
+  <div *ngIf="issue && !loading" class="issue-detail">
+    <div class="issue-header">
+      <div class="title-section">
+        <h1>{{ issue.title }}</h1>
+        <span class="issue-id">Issue #{{ issue.id }}</span>
+      </div>
+      
+      <div class="badges">
+        <span [class]="'badge ' + getPriorityClass(issue.priority)">
+          {{ issue.priority }}
+        </span>
+        <span [class]="'badge ' + getStatusClass(issue.status)">
+          {{ issue.status }}
+        </span>
+      </div>
+    </div>
+
+    <div class="issue-body">
+      <div class="section">
+        <h2>Description</h2>
+        <p class="description">{{ issue.description }}</p>
+      </div>
+
+      <div class="section metadata">
+        <h2>Details</h2>
+        <div class="metadata-grid">
+          <div class="metadata-item">
+            <span class="label">Created:</span>
+            <span class="value">{{ issue.createdAt | date: 'medium' }}</span>
+          </div>
+          <div class="metadata-item">
+            <span class="label">Last Updated:</span>
+            <span class="value">{{ issue.updatedAt | date: 'medium' }}</span>
+          </div>
+          <div class="metadata-item">
+            <span class="label">Priority:</span>
+            <span class="value">{{ issue.priority | titlecase }}</span>
+          </div>
+          <div class="metadata-item">
+            <span class="label">Status:</span>
+            <span class="value">{{ issue.status | titlecase }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section actions-section">
+        <h2>Actions</h2>
+        <div class="action-buttons">
+          <div class="status-actions">
+            <label>Change Status:</label>
+            <button 
+              *ngIf="issue.status !== 'open'"
+              (click)="onUpdateStatus('open')" 
+              class="btn btn-status btn-open"
+            >
+              Mark as Open
+            </button>
+            <button 
+              *ngIf="issue.status !== 'in-progress'"
+              (click)="onUpdateStatus('in-progress')" 
+              class="btn btn-status btn-in-progress"
+            >
+              Mark as In Progress
+            </button>
+            <button 
+              *ngIf="issue.status !== 'resolved'"
+              (click)="onUpdateStatus('resolved')" 
+              class="btn btn-status btn-resolved"
+            >
+              Mark as Resolved
+            </button>
+            <button 
+              *ngIf="issue.status !== 'closed'"
+              (click)="onUpdateStatus('closed')" 
+              class="btn btn-status btn-closed"
+            >
+              Mark as Closed
+            </button>
+          </div>
+          
+          <button (click)="onDelete()" class="btn btn-danger">
+            Delete Issue
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
