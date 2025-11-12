@@ -25,26 +25,7 @@ export class IssueDetailComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.route.params.pipe(
-      switchMap(params => {
-        const id = +params['id'];
-        return this.issueService.getIssueById(id);
-      }),
-      takeUntil(this.destroy$)
-    ).subscribe({
-      next: (issue) => {
-        this.issue = issue;
-        this.loading = false;
-        if (!issue) {
-          this.error = 'Issue not found';
-        }
-      },
-      error: (err) => {
-        this.loading = false;
-        this.error = 'Failed to load issue';
-        console.error('Error loading issue:', err);
-      }
-    });
+ 
   }
 
   ngOnDestroy(): void {
